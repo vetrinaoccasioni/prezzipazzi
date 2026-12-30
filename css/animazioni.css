@@ -128,3 +128,41 @@
   .passi-line::before{transform:scaleX(1)}
   html{scroll-behavior:auto}
 }
+
+/* ---------- Confronto Gestione social: da soli o con noi (aggiunto 30/12/2026) ---------- */
+.confronto{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin:14px 0 4px;
+}
+.conf-parte{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;
+  display:flex;flex-direction:column;
+}
+.conf-senza{border:2px solid #b9c4d0}
+.conf-con{border:2px solid var(--gold)}
+.conf-tag{
+  align-self:flex-start;font-size:.78rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  padding:5px 12px;border-radius:999px;margin-bottom:14px;
+}
+.tag-senza{background:#eef1f5;color:var(--muted);border:1px solid #c3cedb}
+.tag-con{background:var(--gold);color:var(--navy)}
+.conf-video video{
+  width:100%;display:block;border-radius:12px;
+  box-shadow:0 12px 26px rgba(10,37,71,.22);
+  animation:galleggiaVideo 7s ease-in-out infinite alternate;
+}
+.conf-senza .conf-video video{border:3px solid #9fb0c1;filter:saturate(.7)}
+.conf-con .conf-video video{border:3px solid var(--gold)}
+.conf-parte h3{color:var(--navy);font-size:1.22rem;font-weight:800;margin:14px 0 6px}
+.conf-parte p{color:var(--ink)}
+.conf-vs{
+  align-self:center;justify-self:center;font-size:1.6rem;color:var(--gold-2);background:var(--navy);
+  width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);animation:pulsa 2.4s ease-in-out infinite;
+}
+.conf-prezzo{font-size:1.15rem;color:var(--navy);margin-top:auto;padding-top:10px}
+.conf-prezzo small{color:var(--muted);font-weight:600;font-size:.85rem}
+.conf-cta{margin-top:10px}
+@media (max-width:760px){
+  .confronto{grid-template-columns:1fr}
+  .conf-vs{animation:none;transform:rotate(90deg)}
+}
