@@ -1,0 +1,130 @@
+/* PrezziPazzi.store — animazioni e movimento della home.
+   Caricato DOPO style.css: aggiunge vita alla pagina senza toccare layout e prezzi.
+   Tutto il movimento è dolce e continuo; con prefers-reduced-motion si spegne. */
+
+/* ---------- Ingresso hero ---------- */
+@keyframes entraSu{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:none}
+}
+.hero h1{animation:entraSu .8s ease both}
+.hero p{animation:entraSu .8s ease .15s both}
+.hero .cta{animation:entraSu .8s ease .3s both}
+
+/* ---------- Hero: forme morbide fluttuanti ---------- */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.blobs{position:absolute;inset:0;z-index:1;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55}
+.blob.b1{
+  width:340px;height:340px;left:-90px;top:-120px;
+  background:radial-gradient(circle at 35% 35%,rgba(230,198,90,.85),rgba(201,162,39,0) 70%);
+  animation:deriva1 19s ease-in-out infinite alternate;
+}
+.blob.b2{
+  width:420px;height:420px;right:-130px;top:-60px;
+  background:radial-gradient(circle at 60% 40%,rgba(38,96,164,.95),rgba(18,63,119,0) 70%);
+  animation:deriva2 24s ease-in-out infinite alternate;
+}
+.blob.b3{
+  width:260px;height:260px;left:44%;bottom:-150px;
+  background:radial-gradient(circle at 50% 50%,rgba(230,198,90,.55),rgba(201,162,39,0) 70%);
+  animation:deriva3 21s ease-in-out infinite alternate;
+}
+@keyframes deriva1{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,36px) scale(1.12)}}
+@keyframes deriva2{from{transform:translate(0,0) scale(1.05)}to{transform:translate(-80px,44px) scale(.94)}}
+@keyframes deriva3{from{transform:translate(0,0)}to{transform:translate(-60px,-30px)}}
+
+/* ---------- Badge fluttuanti nell'hero ---------- */
+.hero-badges{position:absolute;inset:0;z-index:2;pointer-events:none}
+.float-badge{
+  position:absolute;background:rgba(255,255,255,.12);color:#fff;font-weight:800;
+  font-size:.82rem;letter-spacing:.4px;padding:8px 14px;border-radius:999px;
+  border:1.5px solid rgba(230,198,90,.75);backdrop-filter:blur(2px);
+  box-shadow:0 10px 22px rgba(4,20,40,.35);white-space:nowrap;
+}
+.float-badge.fb1{left:4%;top:30px;animation:galleggia 6s ease-in-out infinite alternate}
+.float-badge.fb2{right:4%;top:96px;animation:galleggia 7.5s ease-in-out .8s infinite alternate}
+.float-badge.fb3{right:9%;bottom:22px;animation:galleggia 6.8s ease-in-out 1.6s infinite alternate}
+@keyframes galleggia{from{transform:translateY(-7px) rotate(-1.2deg)}to{transform:translateY(9px) rotate(1.2deg)}}
+@media (max-width:900px){.hero-badges{display:none}}
+
+/* ---------- Striscia scorrevole dei vantaggi ---------- */
+.marquee{
+  background:var(--navy);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);
+  overflow:hidden;padding:11px 0;
+}
+.marquee-track{display:flex;width:max-content;animation:scorri 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.mset{display:flex;align-items:center}
+.mset span{color:#fff;font-weight:700;font-size:.98rem;padding:0 20px;white-space:nowrap}
+.mset i{color:var(--gold-2);font-style:normal;font-size:.8rem}
+@keyframes scorri{to{transform:translateX(-50%)}}
+
+/* ---------- Ingresso allo scroll (classi aggiunte da js/animazioni.js) ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in-view{opacity:1;transform:none}
+
+/* ---------- Card: sollevamento e badge che si muove ---------- */
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(10,37,71,.2)}
+.card:hover .badge{animation:oscilla .5s ease}
+@keyframes oscilla{0%{transform:rotate(0)}30%{transform:rotate(-4deg) scale(1.07)}65%{transform:rotate(3deg)}100%{transform:rotate(0)}}
+.punto{transition:transform .25s ease,box-shadow .25s ease}
+.punto:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(10,37,71,.14)}
+
+/* ---------- Come funziona: linea che si disegna e numeri che pulsano ---------- */
+.passi-line{position:relative}
+.passi-line::before{
+  content:"";position:absolute;top:41px;left:15%;right:15%;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-2));
+  transform:scaleX(0);transform-origin:left center;transition:transform 1.3s ease .25s;z-index:0;
+}
+.passi-line.in-view::before{transform:scaleX(1)}
+.passi-line .passo{position:relative;z-index:1}
+.passi-line.in-view .passo .num{animation:pulsa 1s ease both}
+.passi-line.in-view .passo:nth-child(2) .num{animation-delay:.4s}
+.passi-line.in-view .passo:nth-child(3) .num{animation-delay:.8s}
+@keyframes pulsa{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
+@media (max-width:640px){.passi-line::before{display:none}}
+
+/* ---------- Sezione Accademia: dallo studio al diploma ---------- */
+.accademia{
+  display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;
+  background:#fff;border:2px solid var(--gold);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:28px 26px;margin:14px 0 4px;
+}
+.accademia h2{color:var(--navy);font-size:1.55rem;font-weight:800;margin:10px 0 8px}
+.accademia p{color:var(--ink);margin-bottom:12px}
+.acc-video video{
+  width:100%;display:block;border-radius:12px;border:3px solid var(--gold);
+  box-shadow:0 14px 30px rgba(10,37,71,.25);
+  animation:galleggiaVideo 7s ease-in-out infinite alternate;
+}
+@keyframes galleggiaVideo{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+.contatori{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0 6px}
+.contatore{
+  background:#f0f4fb;border-radius:12px;padding:12px 16px;text-align:center;min-width:104px;flex:1;
+}
+.contatore .numero{display:block;font-size:1.9rem;font-weight:800;color:var(--navy);line-height:1.1}
+.contatore .etichetta{font-size:.82rem;color:var(--muted);font-weight:600}
+@media (max-width:760px){.accademia{grid-template-columns:1fr}}
+
+/* ---------- CTA: bagliore che scorre al passaggio ---------- */
+.btn-gold,.btn-navy{position:relative;overflow:hidden}
+.btn-gold::after,.btn-navy::after{
+  content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-20deg);transition:left .6s ease;pointer-events:none;
+}
+.btn-gold:hover::after,.btn-navy:hover::after{left:130%}
+.cart-link{animation:baglioreCarrello 3.2s ease-in-out infinite}
+@keyframes baglioreCarrello{0%,100%{box-shadow:0 0 0 rgba(201,162,39,0)}50%{box-shadow:0 0 16px rgba(230,198,90,.85)}}
+
+/* ---------- Movimento ridotto: rispetto per chi lo chiede ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .passi-line::before{transform:scaleX(1)}
+  html{scroll-behavior:auto}
+}
